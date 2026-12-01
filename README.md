@@ -1,276 +1,85 @@
-\# MERN Task Manager
+TaskMe — MERN Task Manager
+A task management application built with the MERN stack. TaskMe provides a dashboard for tracking task progress, organizing work by status and priority, and managing team activity.
+Screenshots
+Dashboard
 
+Login
 
+Screenshot note: The dashboard screenshot shows the frontend's sample dashboard data for UI preview. It is not evidence of a live MongoDB-backed session.
 
-A full-stack task management application built using the MERN stack. The application helps teams organize tasks, manage workflows, track progress, and collaborate through a centralized dashboard.
-
-
-
-\## Features
-
-
-
-\- \*\*User Authentication:\*\* User registration and login with JWT-based authentication.
-
-\- \*\*Task Management:\*\* Create, update, duplicate, and manage tasks.
-
-\- \*\*Task Organization:\*\* Organize tasks and manage subtasks.
-
-\- \*\*Dashboard:\*\* View task statistics and monitor task progress.
-
-\- \*\*Task Activities:\*\* Track activities associated with tasks.
-
-\- \*\*Trash Management:\*\* Move tasks to trash and restore or permanently delete them.
-
-\- \*\*Notifications:\*\* View and manage notifications.
-
-\- \*\*Role-Based Authorization:\*\* Different permissions for administrators and regular users.
-
-\- \*\*Team Management:\*\* Manage team members and user information.
-
-
-
-\## Tech Stack
-
-
-
-| Category | Technologies |
-
-|---|---|
-
-| Frontend | React.js, JavaScript |
-
-| State Management | Redux Toolkit, RTK Query |
-
-| Routing | React Router |
-
-| Styling | Tailwind CSS |
-
-| Backend | Node.js, Express.js |
-
-| Database | MongoDB, Mongoose |
-
-| Authentication | JSON Web Tokens, bcryptjs |
-
-| Development Tools | Git, GitHub, Vite, npm |
-
-
-
-\## Project Structure
-
-
-
-```text
-
+Features
+- Dashboard with task summary cards and a priority chart
+- Task organization by status: To Do, In Progress, and Completed
+- Task priorities and team assignments
+- Task listing and task activity views
+- Team/user overview for administrative workflows
+- Trash view for deleted tasks
+- Authentication flow with JWT-based backend support
+- Responsive React interface
+Some features require a running backend and a configured MongoDB database. The dashboard screenshot above was captured using local demo data.
+Tech Stack
+Frontend
+- React
+- Vite
+- Redux Toolkit
+- RTK Query
+- React Router
+- Tailwind CSS
+- Recharts
+- React Icons
+Backend
+- Node.js
+- Express
+- MongoDB
+- Mongoose
+- JSON Web Tokens (JWT)
+- bcryptjs
+Project Structure
 mern-task-manager/
-
-├── client/
-
-│   ├── public/
-
-│   └── src/
-
-│       ├── components/
-
-│       ├── pages/
-
-│       ├── redux/
-
-│       ├── assets/
-
-│       └── utils/
-
-│
-
-├── server/
-
-│   ├── controllers/
-
-│   ├── middlewares/
-
-│   ├── models/
-
-│   ├── routes/
-
-│   ├── utils/
-
-│   └── index.js
-
-│
-
-├── ui/
-
-├── .gitignore
-
+├── client/             # React frontend
+├── server/             # Express API and MongoDB models
+├── ui/                 # Project UI assets (if present)
 └── README.md
-
-```
-
-
-
-\## Getting Started
-
-
-
-\### Prerequisites
-
-
-
-\- Node.js
-
-\- npm
-
-\- MongoDB Atlas account or a local MongoDB instance
-
-
-
-\### 1. Clone the repository
-
-
-
-```bash
-
+Getting Started
+Prerequisites
+- Node.js and npm
+- MongoDB Atlas account or a local MongoDB instance
+1. Clone the repository
 git clone https://github.com/Sumitpathak29/mern-task-manager.git
-
 cd mern-task-manager
-
-```
-
-
-
-\### 2. Install backend dependencies
-
-
-
-```bash
-
+2. Configure the backend
 cd server
-
 npm install
-
-```
-
-
-
-\### 3. Install frontend dependencies
-
-
-
-Open another terminal:
-
-
-
-```bash
-
-cd client
-
-npm install
-
-```
-
-
-
-\### 4. Configure environment variables
-
-
-
-Create a `.env` file inside the `server` directory.
-
-
-
-Use the following configuration:
-
-
-
-```env
-
+Create a .env file inside server/:
 PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=replace_with_a_long_random_secret
+Replace the placeholders with your own values. Keep .env private; do not commit database credentials or secrets.
 
-MONGO\_URI=your\_mongodb\_connection\_string
-
-JWT\_SECRET=your\_secure\_jwt\_secret
-
-```
-
-
-
-Configure your MongoDB connection string and JWT secret before running the backend.
-
-
-
-The project uses Mongoose to connect to MongoDB.
-
-
-
-\### 5. Start the backend
-
-
-
-From the `server` directory:
-
-
-
-```bash
-
+Start the backend:
 npm run dev
-
-```
-
-
-
-\### 6. Start the frontend
-
-
-
-From the `client` directory:
-
-
-
-```bash
-
+3. Configure and start the frontend
+Open a second terminal:
+cd client
+npm install
 npm run dev
+Open the local URL printed by Vite in the terminal (commonly http://localhost:5173 or the configured port).
+MongoDB Atlas Setup
+1. Create a cluster in MongoDB Atlas.
+2. Create a database user and password.
+3. Add your current IP address to the Atlas Network Access allowlist.
+4. Copy the cluster connection string.
+5. Put the connection string in server/.env as the value of MONGO_URI.
+6. Replace the username, password, and database name in the URI as required.
+Do not publish your actual connection string.
+Demo / UI Preview
+The dashboard screenshot was captured with local sample data and a temporary browser-side demo session to preview the protected frontend route. This preview does not create a real account or connect to MongoDB.
 
-```
-
-
-
-Open the local development URL displayed by Vite.
-
-
-
-\## Future Improvements
-
-
-
-\- Cloud deployment using AWS.
-
-\- Automated testing.
-
-\- Enhanced analytics and reporting.
-
-\- Real-time collaboration.
-
-\- Advanced task filtering and search.
-
-
-
-\## Author
-
-
-
-\*\*Sumit Pathak\*\*
-
-
-
-B.Tech Computer Science and Engineering
-
-
-
-\- GitHub: \[Sumitpathak29](https://github.com/Sumitpathak29)
-
-
-
-\---
+For full application functionality—including persistent users and tasks—configure MongoDB Atlas and run both the backend and frontend.
+Author
+Sumit Pathak
+- GitHub: Sumitpathak29
+- Repository: mern-task-manager
 
 
 
