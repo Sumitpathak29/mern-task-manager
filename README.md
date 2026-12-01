@@ -1,25 +1,23 @@
-TaskMe — MERN Task Manager
-A task management application built with the MERN stack. TaskMe provides a dashboard for tracking task progress, organizing work by status and priority, and managing team activity.
-Screenshots
-Dashboard
+# TaskMe – MERN Task Manager
 
-Login
+TaskMe is a full-stack task management application built using the MERN stack. It provides a centralized platform for managing tasks, tracking progress, organizing teams, and monitoring overall productivity through an interactive dashboard.
 
-Screenshot note: The dashboard screenshot shows the frontend's sample dashboard data for UI preview. It is not evidence of a live MongoDB-backed session.
+## Features
 
-Features
-- Dashboard with task summary cards and a priority chart
-- Task organization by status: To Do, In Progress, and Completed
-- Task priorities and team assignments
-- Task listing and task activity views
-- Team/user overview for administrative workflows
-- Trash view for deleted tasks
-- Authentication flow with JWT-based backend support
-- Responsive React interface
-Some features require a running backend and a configured MongoDB database. The dashboard screenshot above was captured using local demo data.
-Tech Stack
-Frontend
-- React
+- **Interactive Dashboard:** View task statistics, completion status, and task priorities through visual charts.
+- **Task Management:** Create, update, delete, duplicate, and organize tasks.
+- **Task Prioritization:** Categorize tasks based on priority levels such as High, Medium, and Low.
+- **Task Tracking:** Organize tasks into To Do, In Progress, and Completed stages.
+- **Team Management:** View team members and manage task assignments.
+- **Task Activities:** Track activities and updates associated with tasks.
+- **Trash Management:** Manage deleted tasks.
+- **Authentication:** User authentication with JWT-based authorization.
+- **Responsive UI:** Interface designed to work across different screen sizes.
+
+## Tech Stack
+
+### Frontend
+- React.js
 - Vite
 - Redux Toolkit
 - RTK Query
@@ -27,61 +25,138 @@ Frontend
 - Tailwind CSS
 - Recharts
 - React Icons
-Backend
+
+### Backend
 - Node.js
-- Express
+- Express.js
 - MongoDB
 - Mongoose
 - JSON Web Tokens (JWT)
 - bcryptjs
-Project Structure
+
+## Project Structure
+
+```text
 mern-task-manager/
-├── client/             # React frontend
-├── server/             # Express API and MongoDB models
-├── ui/                 # Project UI assets (if present)
+│
+├── client/                 # React frontend
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── redux/
+│   │   └── utils/
+│   └── package.json
+│
+├── server/                 # Express backend
+│   ├── controllers/
+│   ├── middlewares/
+│   ├── models/
+│   ├── routes/
+│   ├── utils/
+│   └── package.json
+│
 └── README.md
-Getting Started
-Prerequisites
-- Node.js and npm
+```
+
+## Getting Started
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js
+- npm
 - MongoDB Atlas account or a local MongoDB instance
-1. Clone the repository
+- Git
+
+### 1. Clone the Repository
+
+```bash
 git clone https://github.com/Sumitpathak29/mern-task-manager.git
 cd mern-task-manager
-2. Configure the backend
+```
+
+### 2. Backend Setup
+
+Navigate to the server directory:
+
+```bash
 cd server
 npm install
-Create a .env file inside server/:
+```
+
+Create a `.env` file inside the `server` directory:
+
+```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=replace_with_a_long_random_secret
-Replace the placeholders with your own values. Keep .env private; do not commit database credentials or secrets.
+JWT_SECRET=your_secret_key
+```
+
+Replace the placeholder values with your actual MongoDB connection string and a secure JWT secret.
 
 Start the backend:
+
+```bash
 npm run dev
-3. Configure and start the frontend
-Open a second terminal:
+```
+
+### 3. Frontend Setup
+
+Open another terminal and navigate to the client directory:
+
+```bash
 cd client
 npm install
 npm run dev
-Open the local URL printed by Vite in the terminal (commonly http://localhost:5173 or the configured port).
-MongoDB Atlas Setup
-1. Create a cluster in MongoDB Atlas.
-2. Create a database user and password.
-3. Add your current IP address to the Atlas Network Access allowlist.
-4. Copy the cluster connection string.
-5. Put the connection string in server/.env as the value of MONGO_URI.
-6. Replace the username, password, and database name in the URI as required.
-Do not publish your actual connection string.
-Demo / UI Preview
-The dashboard screenshot was captured with local sample data and a temporary browser-side demo session to preview the protected frontend route. This preview does not create a real account or connect to MongoDB.
+```
 
-For full application functionality—including persistent users and tasks—configure MongoDB Atlas and run both the backend and frontend.
-Author
-Sumit Pathak
-- GitHub: Sumitpathak29
-- Repository: mern-task-manager
+Open the local URL provided by Vite in your browser.
+
+## MongoDB Atlas Configuration
+
+To connect the application to MongoDB Atlas:
+
+1. Create a MongoDB Atlas account.
+2. Create a database cluster.
+3. Create a database user with a username and password.
+4. Configure Network Access to allow your IP address.
+5. Copy your MongoDB connection string.
+6. Add the connection string to `MONGO_URI` in your server `.env` file.
+
+**Note:** Never commit your `.env` file or expose database credentials and secret keys publicly.
+
+## Future Improvements
+
+- Cloud deployment using AWS.
+- Enhanced dashboard analytics.
+- Real-time task updates and notifications.
+- Improved user experience and accessibility.
+- Additional task filtering and search capabilities.
+
+## Author
+
+**Sumit Pathak**
+
+- GitHub: [Sumitpathak29](https://github.com/Sumitpathak29)
+- Project Repository: [MERN Task Manager](https://github.com/Sumitpathak29/mern-task-manager)
+
+## Screenshots
+
+_Add screenshots of the application below._
+
+### Login Page
+
+<img width="1345" height="710" alt="WhatsApp Image 2026-12-01 at 16 36 46" src="https://github.com/user-attachments/assets/11dffeee-3ba6-4c92-b674-5a730ed5971f" />
+
+<!-- Add your login screenshot here -->
+![TaskMe Login Page](screenshots/login.png)
 
 
+### Dashboard
+<img width="1919" height="921" alt="image" src="https://github.com/user-attachments/assets/9a4b0147-28e7-43fa-a281-893ac45519aa" />
 
-Built with React, Node.js, Express, and MongoDB.
 
+<!-- Add your dashboard screenshot here -->
+![TaskMe Dashboard](screenshots/dashboard.png)
